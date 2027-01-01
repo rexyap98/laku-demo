@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Laku affiliate demo</title>
+<meta name="claude:search" content="Clickable phone mock-up of a one-stop tool for TikTok Shop affiliates in Malaysia. Pick a product, edit the script and caption, watch the video, check risky words, send it to TikTok, then see which video sells. Bright yellow app layout in Malay and Chinese with sample data. Also: affiliate app prototype, beg kuning demo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--y:light-dark(#ffd21c,#f2c200);--bg:light-dark(#fff,#191714);--ink:light-dark(#1b1812,#f7f3ea);--soft:light-dark(#f4f1ea,#28251f);--mute:light-dark(#686152,#b5ac9a);--red:light-dark(#c9184a,#ff7d9c);--ok:light-dark(#0b6b57,#5fd0b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--y);color:var(--ink);font:500 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+#app{max-width:480px;min-height:100%;margin:auto;background:var(--bg);display:flex;flex-direction:column}
+header{background:var(--y);color:#1b1812;padding:14px 16px 18px}
+header div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{font-size:30px;line-height:1.1;margin:14px 0 4px;font-weight:800;text-wrap:balance}
+h2{font-size:19px;line-height:1.25;margin:0 0 6px;font-weight:800}
+p{margin:0 0 10px}small{font-size:13px;color:var(--mute)}header small{color:#453d22}
+main{padding:18px 16px 28px;flex:1}
+button,a.b{font:inherit;color:inherit;border:0;background:none;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:block;width:100%;background:var(--ink);color:var(--bg);font-weight:800;border-radius:14px;padding:14px;min-height:54px;margin-top:14px;text-align:center;text-decoration:none}
+.go:disabled{opacity:.45;cursor:default}
+.alt{background:var(--soft);border-radius:12px;padding:8px 14px;font-weight:700}
+.pick{display:grid;grid-template-columns:92px 1fr;gap:14px;width:100%;text-align:start;padding:12px 0;border-bottom:1px solid var(--soft)}
+.pick img{width:92px;height:116px;object-fit:cover;border-radius:12px}
+.pick b{display:block;line-height:1.3}.rm{font-size:22px;font-weight:800;color:var(--red);display:block}
+ol.bar{display:flex;gap:5px;list-style:none;padding:0;margin:12px 0 0}ol.bar li{flex:1;height:5px;border-radius:5px;background:#1b181233}ol.bar .on{background:#1b1812}
+label{display:block;font-weight:700;margin-top:14px}
+textarea,input{width:100%;font:inherit;color:inherit;background:var(--soft);border:0;border-radius:12px;padding:12px;margin-top:6px}
+textarea{min-height:104px;resize:vertical}
+.opts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.opts button{flex:none;background:var(--soft);border-radius:22px;padding:8px 16px;font-weight:700}.opts [aria-pressed=true]{background:var(--y);color:#1b1812}
+video{display:block;width:min(78%,300px);aspect-ratio:9/16;margin:0 auto;border-radius:18px;background:#000}
+.row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--soft);align-items:flex-start}.row>div{flex:1}
+.mk{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--ok);color:var(--bg)}.bad .mk{background:var(--red)}.todo .mk{background:var(--y);color:#1b1812}
+.meter{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin:4px 0}.meter i{display:block;height:100%;background:var(--y)}
+nav{position:sticky;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--soft)}nav button{flex:1;min-height:56px;font-weight:700;color:var(--mute)}nav [aria-current=page]{color:var(--ink);box-shadow:inset 0 4px var(--y)}
+.tip{background:var(--y);color:#1b1812;border-radius:14px;padding:14px;margin:16px 0}
+#say{position:fixed;inset:auto 16px 72px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-weight:700}#say:empty{display:none}
+</style></head><body><div id="app"></div><div id="say" role="status"></div>
+<script>{
+const P=[
+{id:'kasut',n:'Kasut slip-on wanita, tapak tebal',z:'女装懒人鞋，厚底',price:29.9,rate:15,sold:1240,ads:1,s:[
+ ['Malas tunduk','懒得弯腰','Malas nak tunduk pakai kasut? Yang ni sarung je, terus jalan. Kain jaring, ringan. Tapak dia tebal dan empuk. Nak keluar cepat pun senang.','Kasut paling selesa di dunia! Sarung je terus jalan. #kasutwanita #slipon'],
+ ['Kaki panas','脚容易热','Kaki cepat panas bila pakai kasut tertutup? Cuba yang kain jaring macam ni. Belakang terbuka, sarung terus jalan.','Kain jaring, belakang terbuka. Sesuai untuk jalan santai. #kasutwanita #kasutjalan'],
+ ['Pilih warna','选颜色','Satu kasut, empat warna. Hitam, krim, merah, ungu. Korang pilih warna mana?','Satu kasut, empat warna! Korang tim mana? #kasutwanita #slipon']]},
+{id:'beg',n:'Beg kabin mini 14 inci',z:'14 寸迷你旅行箱',price:39.9,rate:10,sold:860,ads:1,s:[
+ ['Beg kecil','小箱好收','Aku ingat beg kabin kecil susah nak susun, rupanya kompak. Saiz 14 inci, ada penutup zip, senang dipadankan dengan barang travel.','Pilihan warna banyak, ikut gaya korang. #begtravel #packingcuti'],
+ ['Barang bersepah','东西乱','Barang solek selalu bercampur dalam beg? Asingkan dalam beg mini macam ni.','Barang kecil pun ada tempat sendiri. #kotaksolek #begmini']]},
+{id:'baju',n:'Blaus linen longgar muslimah',z:'穆斯林宽松亚麻衬衫',price:45,rate:12,sold:530,ads:0,s:[
+ ['Outfit kerja','上班穿搭','Patutlah outfit kerja nampak kemas tanpa fikir lama. Blaus longgar, ada poket, senang dipadankan dengan skirt atau seluar.','Kemas untuk kerja tanpa pening fikir padanan. #blausmuslimah #outfitkerja'],
+ ['Dua gaya','两种穿法','Ramai tak perasan, satu blaus boleh masuk gaya kerja dan santai.','Satu blaus, dua gaya. #ootdpejabat #gayasantai']]}];
+// shortcut: short sample word list; replace with the platform's own pre-check before real use
+const RISK=[[/paling (\w+) di dunia/gi,'$1'],[/paling murah/gi,'harga berpatutan'],[/\b(dijamin|confirm) /gi,''],[/100% /g,''],[/\bterbaik\b/gi,'bagus'],[/\b(sembuh|ubat|kronik)\b/gi,'selesa'],[/\bkurus(kan)?\b/gi,'nampak kemas']];
+const risky=t=>RISK.flatMap(([r])=>t.match(r)||[]),clean=t=>RISK.reduce((a,[r,b])=>a.replace(r,b),t).trim().replace(/^./,c=>c.toUpperCase());
+console.assert(risky('Kasut paling selesa di dunia').length===1&&!risky(clean('Kasut paling selesa di dunia, paling murah')).length,'word check');
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rm=n=>'RM'+n.toFixed(2);
+const framed=self!==top; // the claude.ai viewer refuses Web Share: save the file there instead
+let S={lang:'zh',tab:'make',step:0,p:0,s:0,text:'',cap:'',done:[]},blob=null,blobId='',made='',timer;
+try{S={...S,...JSON.parse(localStorage.laku||'{}')}}catch{}
+const keep=()=>{try{localStorage.laku=JSON.stringify(S)}catch{}};
+const L=(m,z)=>S.lang==='zh'?z:m,say=t=>{$('#say').textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$('#say').textContent='',3500)};
+const pick=(p,s)=>{S.p=p;S.s=s;[,,S.text,S.cap]=P[p].s[s];S.done=[]};
+const load=async id=>{if(blobId===id)return;blob=null;blobId=id;try{const r=await fetch(id+'.mp4');if(!r.ok)throw 0;const b=await r.blob();if(blobId===id){blob=new File([b],id+'.mp4',{type:'video/mp4'});if(S.step===4)draw()}}catch{blobId='';say(L('Video gagal dimuat. Cuba lagi.','视频载入失败，请再试一次'))}};
+const copy=(t,ok)=>navigator.clipboard.writeText(t).then(()=>say(ok)).catch(()=>say(L('Tekan lama pada teks untuk salin.','复制不到，请长按文字复制')));
+const titles=()=>[[L('Apa nak jual hari ini?','今天卖什么？'),L('Pilih satu produk. Kami bantu sampai ia naik di TikTok.','选一个产品，我们一路帮你到 TikTok')],
+[L('Pilih cara bercakap','选一个讲法'),L('Boleh ubah ikut gaya sendiri.','可以改成你自己的口气')],
+[L('Tengok video','看视频'),L('Suka? Teruskan. Tak suka? Buat lagi.','喜欢就继续，不喜欢就重做')],
+[L('Semak sebelum naik','发布前检查'),L('Elak kena pelanggaran sebab satu ayat.','别因为一句话被判违规')],
+[L('Hantar ke TikTok','送去 TikTok'),L('Ikut empat langkah ini, siap.','照这四步做就完成')]];
+const view={
+0:()=>`<label for="url">${L('Tampal pautan produk','贴产品链接')}</label><input id="url" type="url" inputmode="url" placeholder="https://vt.tiktok.com/…"><button class="go" data-a="url">${L('Guna pautan ini','用这个链接')}</button>
+<h2 style="margin-top:26px">${L('Cadangan hari ini','今天推荐')}</h2>${P.map((p,i)=>`<button class="pick" data-a="p" data-v="${i}"><img src="${p.id}.jpg" alt=""><span><b>${L(p.n,p.z)}</b><span class="rm">${rm(p.price*p.rate/100)}</span><small>${L('komisen setiap jualan','每单佣金')} · ${rm(p.price)} × ${p.rate}%<br>${p.sold.toLocaleString('en')} ${L('terjual dalam 30 hari','件，30 天销量')}${p.ads?'<br>'+L('Penjual sedang beriklan','商家正在投广告'):''}</small></span></button>`).join('')}`,
+1:()=>`<div class="opts">${P[S.p].s.map((s,i)=>`<button data-a="s" data-v="${i}" aria-pressed="${i===S.s}">${L(s[0],s[1])}</button>`).join('')}</div>
+<label for="text">${L('Skrip','脚本（马来文）')}</label><textarea id="text" lang="ms">${esc(S.text)}</textarea>
+<label for="cap">${L('Kapsyen','文案（马来文）')}</label><textarea id="cap" lang="ms">${esc(S.cap)}</textarea>
+<button class="go" data-a="n">${L('Buat video','做视频')}</button>`,
+2:()=>{const id=P[S.p].id;if(made!==id){clearTimeout(timer);timer=setTimeout(()=>{made=id;if(S.tab==='make'&&S.step===2)draw()},2500);return`<h2>${L('Sedang buat video…','正在做视频…')}</h2><p>${L('Dalam aplikasi sebenar, ini ambil beberapa minit. Anda boleh tutup telefon.','正式版要几分钟，可以先关掉手机')}</p>`}
+return`<video src="${id}.mp4" poster="${id}.jpg" controls playsinline preload="metadata"></video><p style="margin-top:12px"><small>${L('Video contoh yang sudah siap. Ia tidak ikut skrip yang anda ubah.','这是预先做好的样片，不会跟着你改的脚本变')}</small></p>
+<button class="go" data-a="n">${L('Guna video ini','用这条')}</button><button class="go alt" style="color:var(--ink);background:var(--soft)" data-a="redo">${L('Buat lagi','重做一条')}</button>`},
+3:()=>{const bad=[...risky(S.text),...risky(S.cap)],r=(ok,a,b)=>`<div class="row ${ok?'':'bad'}"><span class="mk">${ok?'✓':'!'}</span><div><b>${a}</b><br><small>${b}</small></div></div>`;
+return r(!bad.length,bad.length?L('Ada ayat berisiko','有风险字眼'):L('Ayat selamat','没发现风险字眼'),bad.length?esc(bad.join(', ')):L('Skrip dan kapsyen sudah disemak','脚本和文案都检查过'))+(bad.length?`<button class="go" data-a="fix">${L('Betulkan untuk saya','帮我改好')}</button>`:'')
++r(1,L('Produk nampak sama','产品没有变样'),L('Dibandingkan dengan gambar penjual (contoh)','跟商家图片对比（示范结果）'))+r(1,L('Tulisan dalam video kemas','画面没有乱码'),L('Disemak setiap saat (contoh)','逐秒检查（示范结果）'))
++`<div class="row todo"><span class="mk">i</span><div><b>${L('Hidupkan label AI','记得打开 AI 标签')}</b><br><small>${L('Kami ingatkan sekali lagi semasa pos','发布时会再提醒你')}</small></div></div><label>${L('Kapsyen akhir','最后的文案')}</label><p lang="ms">${esc(S.cap)}</p><button class="go" data-a="n" ${bad.length?'disabled':''}>${L('Teruskan','继续')}</button>`},
+4:()=>{const p=P[S.p];load(p.id);const r=(i,a,b,c)=>`<div class="row ${S.done.includes(i)?'':'todo'}"><span class="mk">${S.done.includes(i)?'✓':i}</span><div><b>${a}</b><p><small>${b}</small></p>${c}</div></div>`;
+return r(1,L('Salin kapsyen','复制文案'),esc(S.cap),`<button class="alt" data-a="cap">${L('Salin','复制')}</button>`)
++r(2,framed?L('Simpan video','保存视频'):L('Kongsi ke TikTok','分享到 TikTok'),framed?L('Di halaman demo ini, simpan dahulu, kemudian buka TikTok dan pilih video itu.','这个样板页不能直接分享：先保存，再打开 TikTok 选这条视频'):L('Pilih TikTok dalam senarai telefon.','在手机弹出的名单里选 TikTok'),`<button class="alt" data-a="send" ${blob?'':'disabled'}>${!blob?L('Memuatkan video…','视频载入中…'):framed?L('Simpan video','保存视频'):L('Kongsi','分享')}</button>`)
++r(3,L('Letak beg kuning','挂黄袋'),L('Dalam TikTok: Add link → Products, cari nama ini: ','在 TikTok：Add link → Products，搜这个名字：')+esc(p.n),`<button class="alt" data-a="name">${L('Salin nama produk','复制商品名')}</button>`)
++r(4,L('Hidupkan label AI, kemudian pos','打开 AI 标签，再发布'),L('Semak sekali lagi dalam TikTok sebelum tekan Post.','在 TikTok 里再看一次才按 Post'),`<button class="alt" data-a="posted">${L('Saya sudah selesai','我做完了')}</button>`)}};
+const sales=()=>{const v=[['kasut',L('Malas tunduk','懒得弯腰'),4210,9,4.49],['beg',L('Beg kecil','小箱好收'),6830,3,3.99],['baju',L('Outfit kerja','上班穿搭'),1150,1,5.4]],max=Math.max(...v.map(x=>x[3]*x[4])),sum=v.reduce((a,x)=>a+x[3]*x[4],0);
+return`<span class="rm" style="font-size:44px;line-height:1.1">${rm(sum)}</span><p>${L('anggaran komisen minggu ini','这星期预计佣金')}</p>${v.map(x=>`<div class="row"><img src="${x[0]}.jpg" alt="" width="52" height="70" style="object-fit:cover;border-radius:8px"><div><b>${x[1]}</b><div class="meter"><i style="width:${x[3]*x[4]/max*100}%"></i></div><small>${rm(x[3]*x[4])} · ${x[3]} ${L('jualan','单')} · ${x[2].toLocaleString('en')} ${L('tontonan','次观看')}</small></div></div>`).join('')}
+<div class="tip"><h2>${L('Buat lagi video kasut','多做鞋子的视频')}</h2><p>${L('Beg lebih banyak ditonton, tetapi kasut lebih banyak terjual.','小箱的观看更多，但鞋子卖得更多。')}</p><button class="go" data-a="more">${L('Buat versi baharu','再做一条新讲法')}</button></div>`};
+const draw=()=>{const mk=S.tab==='make',[h,sub]=mk?titles()[S.step]:[L('Video mana yang laku?','哪条视频卖得动？'),L('Jualan dipadankan dengan setiap video.','每单对回是哪条视频带来的')];
+document.documentElement.lang=S.lang==='zh'?'zh-Hans':'ms';
+$('#app').innerHTML=`<header><div>${mk&&S.step?`<button data-a="back">‹ ${L('Kembali','返回')}</button>`:'<b style="font-size:20px">Laku</b>'}<button data-a="lang">${S.lang==='zh'?'Bahasa Melayu':'中文'}</button></div><h1>${h}</h1><small>${sub}</small>${mk?`<ol class="bar" aria-label="${S.step+1}/5">${[0,1,2,3,4].map(i=>`<li class="${i<=S.step?'on':''}"></li>`).join('')}</ol>`:''}</header>
+<main>${mk?view[S.step]():sales()}<p style="margin-top:22px"><small>${L('Demo. Harga, jualan dan komisen adalah contoh.','样板：价格、销量、佣金都是示范数字。')}</small></p></main>
+<nav>${[['make',L('Buat video','做视频')],['sales',L('Jualan','成绩')]].map(([k,t])=>`<button data-a="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}>${t}</button>`).join('')}</nav>`;keep()};
+const go=n=>{S.step=n;draw();scrollTo(0,0)},tick=i=>{if(!S.done.includes(i))S.done.push(i);draw()};
+const A={lang(){S.lang=S.lang==='zh'?'ms':'zh';draw()},tab(v){S.tab=v;draw();scrollTo(0,0)},back(){go(S.step-1)},n(){go(S.step+1)},
+p(v){pick(+v,0);go(1)},s(v){pick(S.p,+v);draw()},
+url(){if(!/^https?:\/\/\S+\.\S+/.test($('#url').value.trim()))return say(L('Tampal pautan penuh dahulu.','请先贴完整链接'));pick(0,0);go(1);say(L('Demo: produk contoh digunakan.','样板版：先用示范产品代替'))},
+redo(){made='';draw()},fix(){S.text=clean(S.text);S.cap=clean(S.cap);draw();say(L('Sudah dibetulkan.','改好了'))},
+cap(){copy(S.cap,L('Kapsyen disalin.','文案已复制'));tick(1)},name(){copy(P[S.p].n,L('Nama produk disalin.','商品名已复制'));tick(3)},
+posted(){S.tab='sales';S.step=0;S.done=[];draw();scrollTo(0,0);say(L('Siap! Di sini anda nampak hasilnya.','完成！之后在这里看成绩'))},
+more(){S.tab='make';pick(0,1);go(1)},
+async send(){if(!blob)return;
+ try{
+  if(!framed&&navigator.canShare?.({files:[blob]})){await navigator.share({files:[blob]});return tick(2)}
+  if(framed){const d=await self.claude?.use('downloads');if(!d)return say(L('Tidak boleh simpan di sini. Buka di telefon dengan akaun anda.','这里存不了，请用你的账号在手机打开'));await d.save({filename:blob.name,data:blob});return tick(2)}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=blob.name;a.click();tick(2)
+ }catch(e){if(e.name!=='AbortError')say(L('Tak berjaya. Cuba sekali lagi.','没成功，请再按一次'))}}};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
+addEventListener('input',e=>{if(e.target.id==='text')S.text=e.target.value;if(e.target.id==='cap')S.cap=e.target.value;keep()});
+if(!P[S.p]||!S.text)pick(0,0);draw();
+}</script></body></html>
