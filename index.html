@@ -59,6 +59,7 @@ console.assert(risky('Kasut paling selesa di dunia').length===1&&!risky(clean('K
 console.assert(P.every(p=>p.tag.length<=30),'TikTok product name limit');
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rm=n=>'RM'+n.toFixed(2);
 const framed=self!==top; // the claude.ai viewer refuses Web Share: save the file there instead
+const ios=()=>/iPhone|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1); // iPhone downloads go to Files, only the share sheet saves to Photos
 const canShare=()=>!framed&&!!navigator.canShare?.({files:[blob||new File(['x'],'a.mp4',{type:'video/mp4'})]}); // some Android browsers can't share files
 let S={lang:'zh',tab:'make',step:0,p:0,s:0,text:'',cap:'',done:[]},blob=null,blobId='',made='',timer;
 try{S={...S,...JSON.parse(localStorage.laku||'{}')}}catch{}
@@ -88,7 +89,7 @@ return r(!bad.length,bad.length?L('Ada ayat berisiko','有风险字眼'):L('Ayat
 +`<div class="row todo"><span class="mk">i</span><div><b>${L('Hidupkan label AI','记得打开 AI 标签')}</b><br><small>${L('Kami ingatkan sekali lagi semasa pos','发布时会再提醒你')}</small></div></div><label>${L('Kapsyen akhir','最后的文案')}</label><p lang="ms">${esc(S.cap)}</p><button class="go" data-a="n" ${bad.length?'disabled':''}>${L('Teruskan','继续')}</button>`},
 4:()=>{const p=P[S.p];load(p.id);const r=(i,a,b,c)=>`<div class="row ${S.done.includes(i)?'':'todo'}"><span class="mk">${S.done.includes(i)?'✓':i}</span><div><b>${a}</b><p><small>${b}</small></p>${c}</div></div>`;
 return r(1,L('Salin kapsyen','复制文案'),esc(S.cap),`<button class="alt" data-a="cap">${L('Salin','复制')}</button>`)
-+r(2,p.tt?L('Simpan video','保存视频'):L('Bawa video ke TikTok','把视频带进 TikTok'),p.tt?L('Simpan ke telefon dahulu.','先存进手机相册'):canShare()?L('Tekan Kongsi dan pilih TikTok. Tiada TikTok dalam senarai? Guna Simpan video.','按「分享」选 TikTok。名单里没有 TikTok，就用「保存视频」'):L('Pelayar ini tidak boleh kongsi video terus. Simpan dahulu, buka TikTok, tekan +, kemudian pilih video itu.','这个浏览器不能直接分享视频。先保存，打开 TikTok 按「+」，再从相册选这条'),!blob?`<button class="alt" disabled>${L('Memuatkan video…','视频载入中…')}</button>`:(canShare()&&!p.tt?`<button class="alt" data-a="send">${L('Kongsi','分享')}</button> `:'')+`<button class="alt" data-a="save">${L('Simpan video','保存视频')}</button>`)
++r(2,p.tt?L('Simpan video','保存视频'):L('Bawa video ke TikTok','把视频带进 TikTok'),p.tt?(ios()?L('Tekan butang ini, kemudian pilih Save Video supaya video masuk ke Photos.','按下面的按钮，再选「存储视频」（Save Video），视频才会进相册'):L('Simpan ke telefon dahulu.','先存进手机相册')):canShare()?L('Tekan Kongsi dan pilih TikTok. Tiada TikTok dalam senarai? Guna Simpan video.','按「分享」选 TikTok。名单里没有 TikTok，就用「保存视频」'):L('Pelayar ini tidak boleh kongsi video terus. Simpan dahulu, buka TikTok, tekan +, kemudian pilih video itu.','这个浏览器不能直接分享视频。先保存，打开 TikTok 按「+」，再从相册选这条'),!blob?`<button class="alt" disabled>${L('Memuatkan video…','视频载入中…')}</button>`:(canShare()&&!p.tt?`<button class="alt" data-a="send">${L('Kongsi','分享')}</button> `:'')+`<button class="alt" data-a="save">${L('Simpan video','保存视频')}</button>`)
 +(p.tt?r(3,L('Buka produk ini di TikTok','在 TikTok 打开这个商品'),L('Tekan produk pertama → Earn RM… → Create now → Videos → Add. Pilih video tadi. Beg kuning terus siap dipasang.','点第一个商品 → Earn RM… → Create now → Videos → Add，再选刚才的视频。黄袋会自动挂好'),`<a class="alt" data-a="open" target="_blank" rel="noopener" href="https://www.tiktok.com/view/product/${p.tt}">${L('Buka di TikTok','打开 TikTok')}</a>`):r(3,L('Letak beg kuning','挂黄袋'),L('Di halaman pos: Link → Product. Cari: ','在发布页按 Link → Product，搜：')+esc(p.find)+L('. Tekan Add, kemudian tampal nama pendek: ','。按 Add，再贴上短名：')+esc(p.tag),`<button class="alt" data-a="name">${L('Salin carian','复制搜索字')}</button> <button class="alt" data-a="tag">${L('Salin nama pendek','复制短名')}</button>`))
 +r(4,L('Label AI dan masa pos','AI 标签和发布时间'),L('Tekan More → hidupkan AI-generated content. Nak pos kemudian? More → Schedule post.','按 More → 打开 AI-generated content。想晚点才发：More → Schedule post'),`<button class="alt" data-a="posted">${L('Saya sudah selesai','我做完了')}</button>`)}};
 const sales=()=>{const v=[['kasut',L('Malas tunduk','懒得弯腰'),4210,9,4.49],['beg',L('Beg kecil','小箱好收'),6830,3,3.99],['baju',L('Outfit kerja','上班穿搭'),1150,1,5.4]],max=Math.max(...v.map(x=>x[3]*x[4])),sum=v.reduce((a,x)=>a+x[3]*x[4],0);
@@ -108,10 +109,13 @@ cap(){copy(S.cap,L('Kapsyen disalin.','文案已复制'));tick(1)},open(){setTim
 posted(){S.tab='sales';S.step=0;S.done=[];draw();scrollTo(0,0);say(L('Siap! Di sini anda nampak hasilnya.','完成！之后在这里看成绩'))},
 more(){S.tab='make';pick(0,1);go(1)},
 async send(){try{await navigator.share({files:[blob]});tick(2)}catch(e){if(e.name!=='AbortError')say(L('Tak boleh kongsi. Guna Simpan video.','分享不了，请用「保存视频」'))}},
-async save(){try{
+async save(){
+  if(ios()&&!framed){if(!canShare())return say(L('Buka halaman ini di Safari untuk simpan video.','请用 Safari 打开这个网页，才能存视频'));
+    try{await navigator.share({files:[blob]});tick(2)}catch(e){if(e.name!=='AbortError')say(L('Tak berjaya. Cuba sekali lagi.','没成功，请再按一次'))}return}
+ try{
   if(framed){const d=await self.claude?.use('downloads');if(!d)return say(L('Tidak boleh simpan di sini. Buka di telefon dengan akaun anda.','这里存不了，请用你的账号在手机打开'));await d.save({filename:blob.name,data:blob})}
   else{const a=document.createElement('a');a.href=blob.name;a.download=blob.name;a.click()}
-  tick(2);say(L('Video disimpan. Buka TikTok, tekan +, pilih video itu.','视频已开始保存。完成后打开 TikTok，按「+」选它'))
+  tick(2);say(P[S.p].tt?L('Video sedang disimpan. Selepas siap, tekan Buka di TikTok.','视频已开始保存。完成后按下面的「打开 TikTok」'):L('Video disimpan. Buka TikTok, tekan +, pilih video itu.','视频已开始保存。完成后打开 TikTok，按「+」选它'))
  }catch{say(L('Tak berjaya. Cuba sekali lagi.','没成功，请再按一次'))}}};
 addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.v)});
 addEventListener('input',e=>{if(e.target.id==='text')S.text=e.target.value;if(e.target.id==='cap')S.cap=e.target.value;keep()});
