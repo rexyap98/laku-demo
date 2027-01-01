@@ -41,20 +41,21 @@ nav{position:sticky;bottom:0;display:flex;background:var(--bg);border-top:1px so
 </style></head><body><div id="app"></div><div id="say" role="status"></div>
 <script>{
 const P=[
-{id:'kasut',n:'Kasut slip-on wanita, tapak tebal',z:'女装懒人鞋，厚底',price:29.9,rate:15,sold:1240,ads:1,s:[
+{id:'kasut',n:'Kasut slip-on wanita, tapak tebal',z:'女装懒人鞋，厚底',find:'MOMOKO TREND T01(HY)',tag:'Kasut sarung tapak tebal',price:29.9,rate:15,sold:1240,ads:1,s:[
  ['Malas tunduk','懒得弯腰','Malas nak tunduk pakai kasut? Yang ni sarung je, terus jalan. Kain jaring, ringan. Tapak dia tebal dan empuk. Nak keluar cepat pun senang.','Kasut paling selesa di dunia! Sarung je terus jalan. #kasutwanita #slipon'],
  ['Kaki panas','脚容易热','Kaki cepat panas bila pakai kasut tertutup? Cuba yang kain jaring macam ni. Belakang terbuka, sarung terus jalan.','Kain jaring, belakang terbuka. Sesuai untuk jalan santai. #kasutwanita #kasutjalan'],
  ['Pilih warna','选颜色','Satu kasut, empat warna. Hitam, krim, merah, ungu. Korang pilih warna mana?','Satu kasut, empat warna! Korang tim mana? #kasutwanita #slipon']]},
-{id:'beg',n:'Beg kabin mini 14 inci',z:'14 寸迷你旅行箱',price:39.9,rate:10,sold:860,ads:1,s:[
+{id:'beg',n:'Beg kabin mini 14 inci',z:'14 寸迷你旅行箱',find:'POLAR BEAR 14 Inch Bagasi',tag:'Beg kabin mini 14 inci',price:39.9,rate:10,sold:860,ads:1,s:[
  ['Beg kecil','小箱好收','Aku ingat beg kabin kecil susah nak susun, rupanya kompak. Saiz 14 inci, ada penutup zip, senang dipadankan dengan barang travel.','Pilihan warna banyak, ikut gaya korang. #begtravel #packingcuti'],
  ['Barang bersepah','东西乱','Barang solek selalu bercampur dalam beg? Asingkan dalam beg mini macam ni.','Barang kecil pun ada tempat sendiri. #kotaksolek #begmini']]},
-{id:'baju',n:'Blaus linen longgar muslimah',z:'穆斯林宽松亚麻衬衫',price:45,rate:12,sold:530,ads:0,s:[
+{id:'baju',n:'Blaus linen longgar muslimah',z:'穆斯林宽松亚麻衬衫',find:'PANDAEYES BAZLA KEMEJA',tag:'Blaus linen longgar',price:45,rate:12,sold:530,ads:0,s:[
  ['Outfit kerja','上班穿搭','Patutlah outfit kerja nampak kemas tanpa fikir lama. Blaus longgar, ada poket, senang dipadankan dengan skirt atau seluar.','Kemas untuk kerja tanpa pening fikir padanan. #blausmuslimah #outfitkerja'],
  ['Dua gaya','两种穿法','Ramai tak perasan, satu blaus boleh masuk gaya kerja dan santai.','Satu blaus, dua gaya. #ootdpejabat #gayasantai']]}];
 // shortcut: short sample word list; replace with the platform's own pre-check before real use
 const RISK=[[/paling (\w+) di dunia/gi,'$1'],[/paling murah/gi,'harga berpatutan'],[/\b(dijamin|confirm) /gi,''],[/100% /g,''],[/\bterbaik\b/gi,'bagus'],[/\b(sembuh|ubat|kronik)\b/gi,'selesa'],[/\bkurus(kan)?\b/gi,'nampak kemas']];
 const risky=t=>RISK.flatMap(([r])=>t.match(r)||[]),clean=t=>RISK.reduce((a,[r,b])=>a.replace(r,b),t).trim().replace(/^./,c=>c.toUpperCase());
 console.assert(risky('Kasut paling selesa di dunia').length===1&&!risky(clean('Kasut paling selesa di dunia, paling murah')).length,'word check');
+console.assert(P.every(p=>p.tag.length<=30),'TikTok product name limit');
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),rm=n=>'RM'+n.toFixed(2);
 const framed=self!==top; // the claude.ai viewer refuses Web Share: save the file there instead
 const canShare=()=>!framed&&!!navigator.canShare?.({files:[blob||new File(['x'],'a.mp4',{type:'video/mp4'})]}); // some Android browsers can't share files
@@ -87,8 +88,8 @@ return r(!bad.length,bad.length?L('Ada ayat berisiko','有风险字眼'):L('Ayat
 4:()=>{const p=P[S.p];load(p.id);const r=(i,a,b,c)=>`<div class="row ${S.done.includes(i)?'':'todo'}"><span class="mk">${S.done.includes(i)?'✓':i}</span><div><b>${a}</b><p><small>${b}</small></p>${c}</div></div>`;
 return r(1,L('Salin kapsyen','复制文案'),esc(S.cap),`<button class="alt" data-a="cap">${L('Salin','复制')}</button>`)
 +r(2,L('Bawa video ke TikTok','把视频带进 TikTok'),canShare()?L('Tekan Kongsi dan pilih TikTok. Tiada TikTok dalam senarai? Guna Simpan video.','按「分享」选 TikTok。名单里没有 TikTok，就用「保存视频」'):L('Pelayar ini tidak boleh kongsi video terus. Simpan dahulu, buka TikTok, tekan +, kemudian pilih video itu.','这个浏览器不能直接分享视频。先保存，打开 TikTok 按「+」，再从相册选这条'),!blob?`<button class="alt" disabled>${L('Memuatkan video…','视频载入中…')}</button>`:(canShare()?`<button class="alt" data-a="send">${L('Kongsi','分享')}</button> `:'')+`<button class="alt" data-a="save">${L('Simpan video','保存视频')}</button>`)
-+r(3,L('Letak beg kuning','挂黄袋'),L('Dalam TikTok: Add link → Products, cari nama ini: ','在 TikTok：Add link → Products，搜这个名字：')+esc(p.n),`<button class="alt" data-a="name">${L('Salin nama produk','复制商品名')}</button>`)
-+r(4,L('Hidupkan label AI, kemudian pos','打开 AI 标签，再发布'),L('Semak sekali lagi dalam TikTok sebelum tekan Post.','在 TikTok 里再看一次才按 Post'),`<button class="alt" data-a="posted">${L('Saya sudah selesai','我做完了')}</button>`)}};
++r(3,L('Letak beg kuning','挂黄袋'),L('Di halaman pos: Link → Product. Cari: ','在发布页按 Link → Product，搜：')+esc(p.find)+L('. Tekan Add, kemudian tampal nama pendek: ','。按 Add，再贴上短名：')+esc(p.tag),`<button class="alt" data-a="name">${L('Salin carian','复制搜索字')}</button> <button class="alt" data-a="tag">${L('Salin nama pendek','复制短名')}</button>`)
++r(4,L('Label AI dan masa pos','AI 标签和发布时间'),L('Tekan More → hidupkan AI-generated content. Nak pos kemudian? More → Schedule post.','按 More → 打开 AI-generated content。想晚点才发：More → Schedule post'),`<button class="alt" data-a="posted">${L('Saya sudah selesai','我做完了')}</button>`)}};
 const sales=()=>{const v=[['kasut',L('Malas tunduk','懒得弯腰'),4210,9,4.49],['beg',L('Beg kecil','小箱好收'),6830,3,3.99],['baju',L('Outfit kerja','上班穿搭'),1150,1,5.4]],max=Math.max(...v.map(x=>x[3]*x[4])),sum=v.reduce((a,x)=>a+x[3]*x[4],0);
 return`<span class="rm" style="font-size:44px;line-height:1.1">${rm(sum)}</span><p>${L('anggaran komisen minggu ini','这星期预计佣金')}</p>${v.map(x=>`<div class="row"><img src="${x[0]}.jpg" alt="" width="52" height="70" style="object-fit:cover;border-radius:8px"><div><b>${x[1]}</b><div class="meter"><i style="width:${x[3]*x[4]/max*100}%"></i></div><small>${rm(x[3]*x[4])} · ${x[3]} ${L('jualan','单')} · ${x[2].toLocaleString('en')} ${L('tontonan','次观看')}</small></div></div>`).join('')}
 <div class="tip"><h2>${L('Buat lagi video kasut','多做鞋子的视频')}</h2><p>${L('Beg lebih banyak ditonton, tetapi kasut lebih banyak terjual.','小箱的观看更多，但鞋子卖得更多。')}</p><button class="go" data-a="more">${L('Buat versi baharu','再做一条新讲法')}</button></div>`};
@@ -102,7 +103,7 @@ const A={lang(){S.lang=S.lang==='zh'?'ms':'zh';draw()},tab(v){S.tab=v;draw();scr
 p(v){pick(+v,0);go(1)},s(v){pick(S.p,+v);draw()},
 url(){if(!/^https?:\/\/\S+\.\S+/.test($('#url').value.trim()))return say(L('Tampal pautan penuh dahulu.','请先贴完整链接'));pick(0,0);go(1);say(L('Demo: produk contoh digunakan.','样板版：先用示范产品代替'))},
 redo(){made='';draw()},fix(){S.text=clean(S.text);S.cap=clean(S.cap);draw();say(L('Sudah dibetulkan.','改好了'))},
-cap(){copy(S.cap,L('Kapsyen disalin.','文案已复制'));tick(1)},name(){copy(P[S.p].n,L('Nama produk disalin.','商品名已复制'));tick(3)},
+cap(){copy(S.cap,L('Kapsyen disalin.','文案已复制'));tick(1)},name(){copy(P[S.p].find,L('Carian disalin.','搜索字已复制'))},tag(){copy(P[S.p].tag,L('Nama pendek disalin.','短名已复制'));tick(3)},
 posted(){S.tab='sales';S.step=0;S.done=[];draw();scrollTo(0,0);say(L('Siap! Di sini anda nampak hasilnya.','完成！之后在这里看成绩'))},
 more(){S.tab='make';pick(0,1);go(1)},
 async send(){try{await navigator.share({files:[blob]});tick(2)}catch(e){if(e.name!=='AbortError')say(L('Tak boleh kongsi. Guna Simpan video.','分享不了，请用「保存视频」'))}},
